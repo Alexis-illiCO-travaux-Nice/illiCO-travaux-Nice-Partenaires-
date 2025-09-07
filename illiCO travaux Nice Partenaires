@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>illiCO travaux Nice — Partenaires</title>
+<style>
+  body { font-family: Arial, system-ui, -apple-system; margin: 0; padding: 20px; background:#f7f7f8; color:#111 }
+  header{display:flex;align-items:center; gap:12px}
+  .logo{width:64px;height:64px;border-radius:10px;background:#004aad;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;text-align:center;padding:6px}
+  h1{margin:0 0 8px}
+  input.search{width:100%;padding:8px;margin:12px 0;border-radius:6px;border:1px solid #ddd}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .card{background:#fff;padding:12px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .merchant-name{font-weight:700}
+  .discount{margin-top:6px;color:#0a7b2a;font-weight:700}
+  .note{font-size:13px;color:#666;margin-top:6px}
+  footer{margin-top:18px;font-size:13px;color:#666}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">illiCO<br>Nice</div>
+  <div>
+    <h1>illiCO travaux Nice — Partenaires</h1>
+    <div class="note">Présentez cette page en caisse ou lors de votre devis pour bénéficier de l’avantage partenaire.</div>
+  </div>
+</header>
+
+<input class="search" id="search" placeholder="Chercher un commerce ou service (ex. peinture)" />
+
+<div id="list" class="cards" aria-live="polite"></div>
+
+<footer>
+  <div>Liste mise à jour par illiCO travaux Nice.</div>
+</footer>
+
+<script>
+// Exemple de partenaires — à modifier selon tes vrais commerces
+const merchants = [
+  { id: "peintre-azur", name: "Peintre Azur", discount: "-10% sur main-d’œuvre", note: "Offre réservée aux détenteurs de la carte illiCO travaux Nice." },
+  { id: "materiaux-nice", name: "Matériaux Nice Pro", discount: "-5% sur matériaux de rénovation", note: "Remise appliquée sur présentation de la carte." },
+  { id: "coiffure-design", name: "Salon Design Coiffure", discount: "-5€ sur toute coupe", note: "Offre partenaire, non cumulable." },
+  { id: "restaurant-soleil", name: "Restaurant Soleil", discount: "Apéritif offert pour 2 personnes", note: "Valable le midi et soir hors jours fériés." }
+];
+
+const listEl = document.getElementById('list');
+const searchEl = document.getElementById('search');
+
+function render(items) {
+  listEl.innerHTML = items.map(m => `
+    <article class="card" id="${m.id}">
+      <div class="merchant-name">${m.name}</div>
+      <div class="discount">${m.discount}</div>
+      <div class="note">${m.note}</div>
+    </article>
+  `).join('');
+}
+
+// filtrage simple
+searchEl.addEventListener('input', (e)=>{
+  const q = e.target.value.trim().toLowerCase();
+  if(!q) return render(merchants);
+  render(merchants.filter(m => m.name.toLowerCase().includes(q) || m.discount.toLowerCase().includes(q)));
+});
+
+// initial
+render(merchants);
+</script>
+</body>
+</html>
